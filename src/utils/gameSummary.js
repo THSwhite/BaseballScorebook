@@ -99,7 +99,7 @@ export function buildBoxScore(events, lineups) {
       const row = {
         key: `${side}-${order}-${n++}`,
         order, name: '', number: null, playerId: null, position: '', role: '',
-        ab: 0, h: 0, r: 0, rbi: 0, bb: 0, k: 0, ...info,
+        pa: 0, ab: 0, h: 0, r: 0, rbi: 0, bb: 0, k: 0, ...info,
       }
       rows.push(row)
       current.set(order, row)
@@ -150,6 +150,7 @@ export function buildBoxScore(events, lineups) {
       if ((e.half === 'top' ? 'away' : 'home') !== side) continue
 
       const row = occupant(e.batting_order, { name: e.batter_name, number: e.batter_number, playerId: e.batter_id })
+      row.pa += 1 // 打席：每一次上場打擊都算
       if (!NOT_AB.has(e.result)) row.ab += 1
       if (HIT_RESULTS.has(e.result)) row.h += 1
       if (e.result === 'BB' || e.result === 'HBP') row.bb += 1

@@ -1,6 +1,7 @@
 import { hasNumber } from '../../utils/formatters'
 
 const COLS = [
+  { key: 'pa', label: '打席' },
   { key: 'ab', label: '打數' },
   { key: 'h', label: '安打' },
   { key: 'rbi', label: '打點' },

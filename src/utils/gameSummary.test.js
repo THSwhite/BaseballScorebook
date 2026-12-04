@@ -54,17 +54,18 @@ describe('buildFeed：依半局分組的轉播', () => {
 })
 
 describe('buildBoxScore：單場打擊成績', () => {
-  it('打數、安打、得分、打點、四死、三振', () => {
+  it('打席、打數、安打、得分、打點、四死、三振', () => {
     const { away, home } = buildBoxScore(recordRows(GAME), START)
-    const line = (r) => `${r.name} ${r.ab}-${r.h} R${r.r} RBI${r.rbi} BB${r.bb} K${r.k}`
+    const line = (r) => `${r.name} PA${r.pa} ${r.ab}-${r.h} R${r.r} RBI${r.rbi} BB${r.bb} K${r.k}`
     expect(away.slice(0, 5).map(line)).toEqual([
-      'A1 1-1 R1 RBI0 BB0 K0',
-      'A2 1-1 R1 RBI2 BB0 K0',
-      'A3 1-0 R0 RBI0 BB0 K1',
-      'A4 1-0 R0 RBI0 BB0 K1',
-      'A5 1-0 R0 RBI0 BB0 K1',
+      'A1 PA1 1-1 R1 RBI0 BB0 K0',
+      'A2 PA1 1-1 R1 RBI2 BB0 K0',
+      'A3 PA1 1-0 R0 RBI0 BB0 K1',
+      'A4 PA1 1-0 R0 RBI0 BB0 K1',
+      'A5 PA1 1-0 R0 RBI0 BB0 K1',
     ])
-    expect(line(home[0])).toBe('H1 0-0 R0 RBI0 BB1 K0') // 保送不算打數
+    expect(line(home[0])).toBe('H1 PA1 0-0 R0 RBI0 BB1 K0') // 保送算打席，不算打數
+    expect(line(away[5])).toBe('A6 PA0 0-0 R0 RBI0 BB0 K0') // 還沒上場打擊
   })
 
   it('代打：新球員另起一列接在原球員下面，成績記在新球員身上', () => {
@@ -75,7 +76,7 @@ describe('buildBoxScore：單場打擊成績', () => {
 
     const { away } = buildBoxScore(rows, START)
     const second = away.filter((r) => r.order === 2)
-    expect(second.map((r) => `${r.name}:${r.role}:${r.ab}-${r.h}`)).toEqual(['A2::0-0', '代打王:代打:1-1'])
+    expect(second.map((r) => `${r.name}:${r.role}:${r.pa}:${r.ab}-${r.h}`)).toEqual(['A2::0:0-0', '代打王:代打:1:1-1'])
   })
 
   it('插入打者：之後的人整列往後移一棒', () => {
